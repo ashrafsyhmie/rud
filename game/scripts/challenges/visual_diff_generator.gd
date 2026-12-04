@@ -1,5 +1,5 @@
 class_name VisualDiffGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded Find-the-Difference challenge generator for World 6 (Illusion Forest), ages 5-12.
 ## Builds authored paired forest scenes (`scene_left_zones` vs `scene_right_zones`) with annotated

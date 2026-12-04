@@ -1,5 +1,5 @@
 class_name SudokuGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded 4x4 Mini-Sudoku (with 2x2 boxes) challenge generator for World 5 (Frozen Kingdom), ages 5-12.
 ## Guarantees valid givens and a strictly unique 4x4 solution (`count_solutions == 1`) on every generated puzzle

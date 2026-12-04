@@ -210,43 +210,12 @@ func _load_backyard_world(reset_upgrades: bool) -> void:
 		_backyard.player_scene = load(chosen_player_path) as PackedScene
 	_world_container.add_child(_backyard)
 
+	_backyard.hazard_touched.connect(func(dmg: int) -> void:
+		_backyard.player.play_hit_reaction()
+		_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
+	)
 	if _backyard is NatureTestScene:
-		var nature_world: NatureTestScene = _backyard as NatureTestScene
-		nature_world.bonus_xp_pedestal_triggered.connect(_on_bonus_xp_pedestal)
-		nature_world.test_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
-	elif _backyard is ForgottenJungleSlice:
-		var jungle_world: ForgottenJungleSlice = _backyard as ForgottenJungleSlice
-		jungle_world.jungle_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
-	elif _backyard is LostTempleSlice:
-		var temple_world: LostTempleSlice = _backyard as LostTempleSlice
-		temple_world.temple_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
-	elif _backyard is MadLaboratorySlice:
-		var lab_world: MadLaboratorySlice = _backyard as MadLaboratorySlice
-		lab_world.lab_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
-	elif _backyard is FrozenKingdomSlice:
-		var frozen_world: FrozenKingdomSlice = _backyard as FrozenKingdomSlice
-		frozen_world.frozen_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
-	elif _backyard is IllusionForestSlice:
-		var illusion_world: IllusionForestSlice = _backyard as IllusionForestSlice
-		illusion_world.illusion_hazard_touched.connect(func(dmg: int) -> void:
-			_backyard.player.play_hit_reaction()
-			_on_player_took_ordinary_hit(dmg, Vector3.ZERO)
-		)
+		(_backyard as NatureTestScene).bonus_xp_pedestal_triggered.connect(_on_bonus_xp_pedestal)
 
 	_backyard.player.upgrade_state = upgrade_state
 	_backyard.player.reduced_motion = settings.reduced_motion

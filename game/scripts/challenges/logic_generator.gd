@@ -1,5 +1,5 @@
 class_name LogicGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded Logic & Memory challenge generator for World 3 (Lost Temple), targeting ages 5-12.
 ## Covers memory recall, compass/rotation spatial reasoning, odd-one-out, ranking deduction,

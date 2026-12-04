@@ -1,5 +1,5 @@
 class_name PatternGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded number-pattern challenge generator for World 2 (Forgotten Jungle), targeting ages 5-12.
 ## Generates 4-to-6 term arithmetic, repeating, geometric, alternating, and growing-step sequences

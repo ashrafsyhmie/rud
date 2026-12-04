@@ -5,7 +5,6 @@ extends BackyardSlice
 ## Jungle Ruin Spawn -> River & Log Bridge -> Readable Spore Pools -> Ruin Courtyard
 ## (Vine Crawlers & Armored Stone Minion) -> Mossy Ruin Checkpoint -> Forgotten Guardian Arena -> Temple Exit Gate.
 
-signal jungle_hazard_touched(damage: int)
 
 @export var mushroom_scene: PackedScene
 @export var goblin_scene: PackedScene
@@ -274,7 +273,7 @@ func _build_spore_hazard(center: Vector3, radius: float) -> void:
 	area.body_entered.connect(func(body: Node3D) -> void:
 		if body is PlayerRud and _hazard_cooldown <= 0.0:
 			_hazard_cooldown = 1.1
-			jungle_hazard_touched.emit(8)
+			hazard_touched.emit(8)
 	)
 	add_child(area)
 

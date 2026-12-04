@@ -6,6 +6,7 @@ extends Node3D
 
 signal checkpoint_reached(message: String)
 signal exit_portal_entered()
+signal hazard_touched(damage: int)
 
 @export var player_scene: PackedScene
 @export var carrot_scene: PackedScene

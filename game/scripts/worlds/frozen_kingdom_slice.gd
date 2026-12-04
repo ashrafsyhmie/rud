@@ -6,7 +6,6 @@ extends BackyardSlice
 ## Readable Frost-Spike Geyser Hazards -> Glacier Plaza (Snow Slime, Frost Bats,
 ## Angry Snowman, Ice Knights) -> Aurora Ice Arch Checkpoint -> Frost King Sudoku Arena -> Bifrost Exit Gate.
 
-signal frozen_hazard_touched(damage: int)
 
 @export var snowman_scene: PackedScene
 @export var bat_scene: PackedScene
@@ -374,7 +373,7 @@ func _build_frost_spike_hazard(center: Vector3, radius: float, crystal_mat: Mate
 	area.body_entered.connect(func(body: Node3D) -> void:
 		if body is PlayerRud and _hazard_cooldown <= 0.0:
 			_hazard_cooldown = 1.1
-			frozen_hazard_touched.emit(10)
+			hazard_touched.emit(10)
 	)
 	add_child(area)
 

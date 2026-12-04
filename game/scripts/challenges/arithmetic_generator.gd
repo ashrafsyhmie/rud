@@ -1,5 +1,5 @@
 class_name ArithmeticGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded arithmetic challenge generator targeting ages 5-12 across 4 learning tiers.
 ## Guarantees 3 distinct options, exactly 1 correct answer, and zero division-by-zero cases.

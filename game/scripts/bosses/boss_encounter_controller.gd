@@ -43,6 +43,7 @@ var difficulty_service: DifficultyService
 var metrics_recorder: SessionMetricsRecorder
 var settings: GameSettings
 
+var _generators: Dictionary = {}
 var _current_challenge: ChallengeData
 var _current_attempt_id: String = ""
 var _attempt_seq: int = 0
@@ -83,6 +84,12 @@ func configure_services(
 	science_gen = p_science_gen if p_science_gen != null else ScienceGenerator.new()
 	sudoku_gen = p_sudoku_gen if p_sudoku_gen != null else SudokuGenerator.new()
 	visual_diff_gen = p_visual_diff_gen if p_visual_diff_gen != null else VisualDiffGenerator.new()
+	register_generator("arithmetic", arithmetic_gen)
+	register_generator("patterns", pattern_gen)
+	register_generator("logic", logic_gen)
+	register_generator("science", science_gen)
+	register_generator("sudoku", sudoku_gen)
+	register_generator("visual_diff", visual_diff_gen)
 	combat_resolver = p_combat
 	upgrade_pool = p_pool
 	upgrade_state = p_state
@@ -91,6 +98,48 @@ func configure_services(
 	settings = p_settings
 	if boss_actor != null and settings != null:
 		boss_actor.reduced_motion = settings.reduced_motion
+
+
+func register_generator(skill: String, generator: ChallengeGenerator) -> void:
+	if skill.is_empty() or generator == null:
+		return
+	_generators[skill] = generator
+
+
+func get_generator(skill: String) -> ChallengeGenerator:
+	if _generators.has(skill) and _generators[skill] is ChallengeGenerator:
+		return _generators[skill] as ChallengeGenerator
+	var created: ChallengeGenerator = _create_default_generator(skill)
+	_generators[skill] = created
+	return created
+
+
+func _create_default_generator(skill: String) -> ChallengeGenerator:
+	match skill:
+		"patterns":
+			if pattern_gen == null:
+				pattern_gen = PatternGenerator.new()
+			return pattern_gen
+		"logic":
+			if logic_gen == null:
+				logic_gen = LogicGenerator.new()
+			return logic_gen
+		"science":
+			if science_gen == null:
+				science_gen = ScienceGenerator.new()
+			return science_gen
+		"sudoku":
+			if sudoku_gen == null:
+				sudoku_gen = SudokuGenerator.new()
+			return sudoku_gen
+		"visual_diff":
+			if visual_diff_gen == null:
+				visual_diff_gen = VisualDiffGenerator.new()
+			return visual_diff_gen
+		_:
+			if arithmetic_gen == null:
+				arithmetic_gen = ArithmeticGenerator.new()
+			return arithmetic_gen
 
 
 func set_external_paused(paused: bool) -> void:
@@ -202,28 +251,8 @@ func _present_next_challenge() -> void:
 	_elapsed_sec = 0.0
 
 	var tier: int = difficulty_service.learning_tier if difficulty_service != null else 1
-	if world_config.challenge_skill == "patterns":
-		if pattern_gen == null:
-			pattern_gen = PatternGenerator.new()
-		_current_challenge = pattern_gen.generate(tier)
-	elif world_config.challenge_skill == "logic":
-		if logic_gen == null:
-			logic_gen = LogicGenerator.new()
-		_current_challenge = logic_gen.generate(tier)
-	elif world_config.challenge_skill == "science":
-		if science_gen == null:
-			science_gen = ScienceGenerator.new()
-		_current_challenge = science_gen.generate(tier)
-	elif world_config.challenge_skill == "sudoku":
-		if sudoku_gen == null:
-			sudoku_gen = SudokuGenerator.new()
-		_current_challenge = sudoku_gen.generate(tier)
-	elif world_config.challenge_skill == "visual_diff":
-		if visual_diff_gen == null:
-			visual_diff_gen = VisualDiffGenerator.new()
-		_current_challenge = visual_diff_gen.generate(tier)
-	else:
-		_current_challenge = arithmetic_gen.generate(tier)
+	var generator: ChallengeGenerator = get_generator(world_config.challenge_skill)
+	_current_challenge = generator.generate(tier)
 	_time_total_sec = world_config.base_time_limit_sec + upgrade_state.time_bonus_sec
 	_time_remaining_sec = _time_total_sec
 	phase = Phase.CHALLENGE_ACTIVE
@@ -238,71 +267,15 @@ func _resolve_active_challenge(selected_index: int, timed_out: bool) -> void:
 	var untimed: bool = settings.untimed_mode if settings != null else false
 	var elapsed_ms: int = -1 if untimed else int(round(_elapsed_sec * 1000.0))
 
-	var result: ChallengeResult = null
-	if _current_challenge.skill == "patterns":
-		if pattern_gen == null:
-			pattern_gen = PatternGenerator.new()
-		result = pattern_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
-	elif _current_challenge.skill == "logic":
-		if logic_gen == null:
-			logic_gen = LogicGenerator.new()
-		result = logic_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
-	elif _current_challenge.skill == "science":
-		if science_gen == null:
-			science_gen = ScienceGenerator.new()
-		result = science_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
-	elif _current_challenge.skill == "sudoku":
-		if sudoku_gen == null:
-			sudoku_gen = SudokuGenerator.new()
-		result = sudoku_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
-	elif _current_challenge.skill == "visual_diff":
-		if visual_diff_gen == null:
-			visual_diff_gen = VisualDiffGenerator.new()
-		result = visual_diff_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
-	else:
-		result = arithmetic_gen.validate_submission(
-			_current_challenge,
-			selected_index,
-			_current_attempt_id,
-			timed_out,
-			elapsed_ms,
-			_hints_used_this_question
-		)
+	var validator: ChallengeGenerator = get_generator(_current_challenge.skill)
+	var result: ChallengeResult = validator.validate_submission(
+		_current_challenge,
+		selected_index,
+		_current_attempt_id,
+		timed_out,
+		elapsed_ms,
+		_hints_used_this_question
+	)
 	var outcome: Dictionary = combat_resolver.resolve_challenge_result(result, upgrade_state)
 	if not bool(outcome["applied"]):
 		return

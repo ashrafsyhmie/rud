@@ -1,5 +1,5 @@
 class_name ScienceGenerator
-extends RefCounted
+extends ChallengeGenerator
 
 ## Seeded kid-safe Virtual Science challenge generator for World 4 (Mad Laboratory), ages 5-12.
 ## Covers magnetism, buoyancy, states of matter, filtration, safe baking-soda gas formation,

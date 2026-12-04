@@ -37,6 +37,7 @@ func _process(_delta: float) -> bool:
 	_test_t14_visual_diff_generator_and_illusion_forest()
 	_test_kid_pov_controls_audio_and_backyard_roster()
 	_test_fyp_supervisor_demo_features()
+	_test_architecture_refactor_contracts()
 
 	print("----------------------------------------")
 	print("Passed: %d | Failed: %d" % [_passed, _failed])
@@ -966,3 +967,49 @@ func _test_fyp_supervisor_demo_features() -> void:
 		locked_initially and unlocked_by_mastery and unlocked_by_override,
 		"FR-12 Milestone Cosmetics: Skins & weapons gate on world/mastery milestones and unlock via progression or demo override"
 	)
+
+
+func _test_architecture_refactor_contracts() -> void:
+	# 1. All 6 generators extend ChallengeGenerator and dispatch via BossEncounterController registry
+	var gens: Array = [
+		ArithmeticGenerator.new(11),
+		PatternGenerator.new(12),
+		LogicGenerator.new(13),
+		ScienceGenerator.new(14),
+		SudokuGenerator.new(15),
+		VisualDiffGenerator.new(16),
+	]
+	var all_typed: bool = true
+	for g: Variant in gens:
+		if not (g is ChallengeGenerator):
+			all_typed = false
+	var bc: BossEncounterController = BossEncounterController.new()
+	bc.register_generator("custom_math", ArithmeticGenerator.new(77))
+	var resolved_custom: ChallengeGenerator = bc.get_generator("custom_math")
+	var resolved_default: ChallengeGenerator = bc.get_generator("sudoku")
+	_assert(
+		all_typed and resolved_custom is ArithmeticGenerator and resolved_default is SudokuGenerator,
+		"Arch-1: ChallengeGenerator base class and BossEncounterController registry dispatch built-in and custom skills"
+	)
+	bc.free()
+
+	# 2. Unified hazard_touched signal on BackyardSlice base class
+	var world: BackyardSlice = BackyardSlice.new()
+	var has_unified_signal: bool = world.has_signal("hazard_touched")
+	_assert(has_unified_signal, "Arch-2: BackyardSlice exposes unified hazard_touched(damage) signal for all worlds")
+	world.free()
+
+	# 3. SaveService.save_atomic leaves no orphan .tmp file and maintains .bak on overwrite
+	var path: String = "user://rud_test_atomic_rename.json"
+	var svc: SaveService = SaveService.new(path)
+	var first_ok: bool = svc.save_atomic(svc.create_default_payload())
+	var second_ok: bool = svc.save_atomic(svc.create_default_payload())
+	var clean_tmp: bool = not FileAccess.file_exists(path + ".tmp")
+	var has_bak: bool = FileAccess.file_exists(path + ".bak")
+	_assert(
+		first_ok and second_ok and clean_tmp and has_bak,
+		"Arch-3: SaveService.save_atomic replaces target cleanly with no leftover .tmp and preserves .bak"
+	)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ".tmp"))

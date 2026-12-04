@@ -6,7 +6,6 @@ extends BackyardSlice
 ## Experiment Floor (Toxic Slime, Walking Flask, Mutant Bubble, Experiment Bots) ->
 ## Scanner Arch Checkpoint -> Professor Goo Containment Ring -> Portal Exit Gate.
 
-signal lab_hazard_touched(damage: int)
 
 @export var flask_scene: PackedScene
 @export var bubble_scene: PackedScene
@@ -305,7 +304,7 @@ func _build_chemical_spill(center: Vector3, radius: float) -> void:
 	area.body_entered.connect(func(body: Node3D) -> void:
 		if body is PlayerRud and _hazard_cooldown <= 0.0:
 			_hazard_cooldown = 1.1
-			lab_hazard_touched.emit(10)
+			hazard_touched.emit(10)
 	)
 	add_child(area)
 

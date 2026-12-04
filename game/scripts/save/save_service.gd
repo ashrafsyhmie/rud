@@ -52,14 +52,22 @@ func save_atomic(payload: Dictionary) -> bool:
 			bak_file.flush()
 			bak_file.close()
 
-	var final_file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
-	if final_file == null:
-		return false
-	final_file.store_string(json_text)
-	final_file.flush()
-	final_file.close()
-
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+	var abs_tmp: String = ProjectSettings.globalize_path(tmp_path)
+	var abs_save: String = ProjectSettings.globalize_path(save_path)
+	var rename_err: Error = DirAccess.rename_absolute(abs_tmp, abs_save)
+	if rename_err != OK:
+		# On Windows, renaming over an existing destination can fail; .bak is already flushed.
+		if FileAccess.file_exists(save_path):
+			DirAccess.remove_absolute(abs_save)
+		rename_err = DirAccess.rename_absolute(abs_tmp, abs_save)
+	if rename_err != OK:
+		var final_file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
+		if final_file == null:
+			return false
+		final_file.store_string(json_text)
+		final_file.flush()
+		final_file.close()
+		DirAccess.remove_absolute(abs_tmp)
 	return true
 
 

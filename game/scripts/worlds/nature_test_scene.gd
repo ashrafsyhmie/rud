@@ -11,7 +11,6 @@ extends BackyardSlice
 ##   - Glowing Exit Portal Gate
 
 signal bonus_xp_pedestal_triggered(xp_amount: int)
-signal test_hazard_touched(damage_amount: int)
 
 const ENV_SCALE: float = 10.0
 
@@ -294,7 +293,7 @@ func _on_xp_crystal_touched(body: Node3D) -> void:
 func _on_hazard_shroom_touched(body: Node3D) -> void:
 	if body is PlayerRud and _hazard_cooldown <= 0.0:
 		_hazard_cooldown = 1.0
-		test_hazard_touched.emit(20)
+		hazard_touched.emit(20)
 
 
 func _make_signpost(pos: Vector3, text: String) -> void:

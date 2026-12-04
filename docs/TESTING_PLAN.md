@@ -6,9 +6,9 @@
 - **OS:** Windows
 
 ## Current Test Execution Status
-- **Engine verified:** `Godot Engine v4.7.2.stable.official.ed1daf0bf` (`C:\Users\Rudy\Desktop\Apps\Godot.exe`)
-- **Automated headless suite (`game/tests/run_tests.gd`):** **EXECUTED — PASS (`54 passed, 0 failed`, exit code `0`, 0 errors/warnings)** on 2026-12-03 (covers all 6 playable worlds — `BackyardSlice`, `ForgottenJungleSlice`, `LostTempleSlice`, `MadLaboratorySlice`, `FrozenKingdomSlice`, `IllusionForestSlice` + `NatureTestScene` — standalone 3D scenic Main Menu with Learning Mastery Report & CSV export (`FR-10`), live 3D **Customize RUD** milestone wardrobe (`FR-12`), Learner Age-Band presets (`FR-09`), Supervisor Telemetry HUD (`FR-13`), procedural cartoon `SfxService` (`FR-11`), Style Guide UI, both Blender RUD scenes, and `T01`–`T14` seeded challenge verification).
-- **Headless full-scene smoke test (`res://scenes/main/game_root.tscn`, `--quit-after 5`):** **EXECUTED — PASS (exit code `0`, 0 errors)**.
+- **Engine verified:** `Godot Engine v4.7.2.stable.official.ed1daf0bf` (`Godot.exe`)
+- **Automated headless suite (`game/tests/run_tests.gd`):** **EXECUTED — PASS (`57 passed, 0 failed`, exit code `0`, 0 errors/warnings)** on 2026-12-04 (covers all 6 playable worlds — `BackyardSlice`, `ForgottenJungleSlice`, `LostTempleSlice`, `MadLaboratorySlice`, `FrozenKingdomSlice`, `IllusionForestSlice` + `NatureTestScene` — standalone 3D scenic Main Menu with Learning Mastery Report & CSV export (`FR-10`), live 3D **Customize RUD** milestone wardrobe (`FR-12`), Learner Age-Band presets (`FR-09`), Supervisor Telemetry HUD (`FR-13`), procedural cartoon `SfxService` (`FR-11`), Style Guide UI, both Blender RUD scenes, `T01`–`T14` seeded challenge verification, and `Arch-1`–`Arch-3` registry/signal/atomic-rename contracts).
+- **Headless full-scene smoke test (`res://scenes/main/game_root.tscn`, `--quit-after 5`):** **EXECUTED — PASS (exit code `0`, 0 errors)** on 2026-12-04.
 - **Re-run command:**
   ```powershell
   & "C:\Users\Rudy\Desktop\Apps\Godot.exe" --headless --path game -s res://tests/run_tests.gd

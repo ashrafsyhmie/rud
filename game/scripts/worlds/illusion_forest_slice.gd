@@ -7,7 +7,6 @@ extends BackyardSlice
 ## Invisible Slime, Copycat Sprouts) -> Twin Mirror-Gate Checkpoint ->
 ## The Copycat Find-the-Difference Arena -> Golden Core of Wisdom Sanctuary Gate.
 
-signal illusion_hazard_touched(damage: int)
 
 @export var slime_scene: PackedScene
 @export var ghost_scene: PackedScene
@@ -355,7 +354,7 @@ func _build_mirage_hazard(center: Vector3, radius: float, glow_mat: Material) ->
 	area.body_entered.connect(func(body: Node3D) -> void:
 		if body is PlayerRud and _hazard_cooldown <= 0.0:
 			_hazard_cooldown = 1.1
-			illusion_hazard_touched.emit(10)
+			hazard_touched.emit(10)
 	)
 	add_child(area)
 

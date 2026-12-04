@@ -6,7 +6,6 @@ extends BackyardSlice
 ## Treasure Hall (Sand Crawler, Puzzle Mimic, Floating Eye, Temple Sentinels) ->
 ## Pyramid Arch Checkpoint -> Riddle Master Sanctuary -> Golden Exit Portal.
 
-signal temple_hazard_touched(damage: int)
 
 @export var mimic_scene: PackedScene
 @export var eye_scene: PackedScene
@@ -272,7 +271,7 @@ func _build_rune_trap(center: Vector3, radius: float) -> void:
 	area.body_entered.connect(func(body: Node3D) -> void:
 		if body is PlayerRud and _hazard_cooldown <= 0.0:
 			_hazard_cooldown = 1.1
-			temple_hazard_touched.emit(10)
+			hazard_touched.emit(10)
 	)
 	add_child(area)
 
