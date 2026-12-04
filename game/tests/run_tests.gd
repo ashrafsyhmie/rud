@@ -41,6 +41,7 @@ func _process(_delta: float) -> bool:
 	_test_game_ending_sequence()
 	_test_boss_no_repeat_prompt_window()
 	_test_debug_hud_fps_telemetry()
+	_test_sprout_bow_ranged_projectile()
 
 	print("----------------------------------------")
 	print("Passed: %d | Failed: %d" % [_passed, _failed])
@@ -1113,3 +1114,35 @@ func _test_debug_hud_fps_telemetry() -> void:
 		"NFR01-FPS: Supervisor Debug HUD displays live FPS and frame-time telemetry and hides when disabled"
 	)
 	hud.queue_free()
+
+
+func _test_sprout_bow_ranged_projectile() -> void:
+	var holder: Node3D = Node3D.new()
+	root.add_child(holder)
+	var weapon: SwordWeapon = SwordWeapon.new()
+	holder.add_child(weapon)
+	weapon.apply_weapon_preset("hunter_bow")
+
+	var fired_list: Array[ArrowProjectile] = []
+	weapon.arrow_fired.connect(func(p: ArrowProjectile) -> void: fired_list.append(p))
+
+	var state: UpgradeState = UpgradeState.new()
+	var fired_ok: bool = weapon.try_attack(state)
+	var arrow: ArrowProjectile = fired_list[0] if not fired_list.is_empty() else null
+	var mask_ok: bool = (arrow != null and arrow.collision_layer == 8 and arrow.collision_mask == 5)
+	var dmg_ok: bool = (arrow != null and arrow.damage == 13)
+
+	# Verify direct Hurtbox3D delivery & single-hit consumption
+	var hit_received: Array[int] = []
+	if arrow != null:
+		var dummy_hurtbox: Hurtbox3D = Hurtbox3D.new()
+		holder.add_child(dummy_hurtbox)
+		dummy_hurtbox.hurt.connect(func(d: int, _kb: Vector3) -> void: hit_received.append(d))
+		arrow._on_area_entered(dummy_hurtbox)
+		arrow._on_area_entered(dummy_hurtbox) # second call must be ignored once consumed
+
+	_assert(
+		fired_ok and mask_ok and dmg_ok and hit_received.size() == 1 and hit_received[0] == 13,
+		"Bow-1: Sprout Bow spawns ArrowProjectile (Layer 4 -> mask 1|3 only) and deals single-hit ranged damage"
+	)
+	holder.queue_free()

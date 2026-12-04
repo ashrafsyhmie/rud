@@ -5,6 +5,7 @@ extends Node3D
 ## Masks ONLY Layer 3 (OrdinaryEnemy) so ordinary weapons never damage knowledge bosses (FR-04).
 
 signal swung()
+signal arrow_fired(projectile: ArrowProjectile)
 
 @export var weapon_data: WeaponData
 
@@ -95,10 +96,26 @@ func try_attack(upgrade_state: UpgradeState) -> bool:
 	_cooldown_timer = weapon_data.cooldown_sec
 	_swing_timer = 0.0
 	_is_swinging = true
-	_hitbox.knockback_strength = weapon_data.knockback_strength
-	_hitbox.set_active(true, scaled_damage)
+	if weapon_style_id == "hunter_bow":
+		_fire_bow_arrow(scaled_damage)
+	else:
+		_hitbox.knockback_strength = weapon_data.knockback_strength
+		_hitbox.set_active(true, scaled_damage)
 	swung.emit()
 	return true
+
+
+func _fire_bow_arrow(scaled_damage: int) -> void:
+	var arrow: ArrowProjectile = ArrowProjectile.new()
+	var spawn_parent: Node = get_tree().current_scene if (is_inside_tree() and get_tree().current_scene != null) else get_parent()
+	if spawn_parent == null:
+		arrow.free()
+		return
+	spawn_parent.add_child(arrow)
+	var forward_dir: Vector3 = -global_transform.basis.z
+	var spawn_pos: Vector3 = global_position + forward_dir.normalized() * 0.55 + Vector3(0.0, 0.15, 0.0)
+	arrow.launch(spawn_pos, forward_dir, scaled_damage, weapon_data.knockback_strength)
+	arrow_fired.emit(arrow)
 
 
 func play_preview_swing() -> void:
