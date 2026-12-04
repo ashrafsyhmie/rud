@@ -39,6 +39,7 @@ func _process(_delta: float) -> bool:
 	_test_fyp_supervisor_demo_features()
 	_test_architecture_refactor_contracts()
 	_test_game_ending_sequence()
+	_test_boss_no_repeat_prompt_window()
 
 	print("----------------------------------------")
 	print("Passed: %d | Failed: %d" % [_passed, _failed])
@@ -1075,3 +1076,20 @@ func _test_game_ending_sequence() -> void:
 		"Ending-2: Grand Finale OutcomeOverlay steps cleanly through Core restoration, Hero stats, and Epilogue"
 	)
 	overlay.queue_free()
+
+
+func _test_boss_no_repeat_prompt_window() -> void:
+	var bc: BossEncounterController = BossEncounterController.new()
+	var gen: ArithmeticGenerator = ArithmeticGenerator.new(2026)
+	var prev_prompt: String = ""
+	var any_back_to_back_repeat: bool = false
+	for _i: int in range(20):
+		var c: ChallengeData = bc._generate_non_repeating_challenge(gen, 2)
+		if c == null or c.prompt.is_empty() or c.prompt == prev_prompt:
+			any_back_to_back_repeat = true
+		prev_prompt = c.prompt if c != null else ""
+	_assert(
+		(not any_back_to_back_repeat) and bc._recent_prompts.size() <= BossEncounterController.RECENT_PROMPT_WINDOW,
+		"NoRepeat-1: BossEncounterController avoids back-to-back duplicate prompts and bounds recent history window"
+	)
+	bc.free()

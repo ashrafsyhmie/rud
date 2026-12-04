@@ -43,7 +43,11 @@ var difficulty_service: DifficultyService
 var metrics_recorder: SessionMetricsRecorder
 var settings: GameSettings
 
+const RECENT_PROMPT_WINDOW: int = 4
+const MAX_DEDUP_RETRIES: int = 8
+
 var _generators: Dictionary = {}
+var _recent_prompts: Array[String] = []
 var _current_challenge: ChallengeData
 var _current_attempt_id: String = ""
 var _attempt_seq: int = 0
@@ -158,6 +162,7 @@ func is_timer_running() -> bool:
 func start_encounter() -> void:
 	if phase != Phase.INACTIVE:
 		return
+	_recent_prompts.clear()
 	combat_resolver.boss_max_hp = world_config.boss_max_hp
 	combat_resolver.prepare_boss_encounter(false)
 	boss_actor.reset_visuals()
@@ -168,6 +173,7 @@ func start_encounter() -> void:
 
 func retry_encounter() -> void:
 	# Approved rule: Retry restores HP & boss while retaining all earned UpgradeState bonuses.
+	_recent_prompts.clear()
 	combat_resolver.prepare_retry()
 	boss_actor.reset_visuals()
 	encounter_started.emit(world_config.guardian_name, combat_resolver.boss_hp, combat_resolver.boss_max_hp)
@@ -252,13 +258,26 @@ func _present_next_challenge() -> void:
 
 	var tier: int = difficulty_service.learning_tier if difficulty_service != null else 1
 	var generator: ChallengeGenerator = get_generator(world_config.challenge_skill)
-	_current_challenge = generator.generate(tier)
+	_current_challenge = _generate_non_repeating_challenge(generator, tier)
 	_time_total_sec = world_config.base_time_limit_sec + upgrade_state.time_bonus_sec
 	_time_remaining_sec = _time_total_sec
 	phase = Phase.CHALLENGE_ACTIVE
 
 	var untimed: bool = settings.untimed_mode if settings != null else false
 	challenge_presented.emit(_current_challenge, _time_total_sec, untimed, upgrade_state.hint_charges)
+
+
+func _generate_non_repeating_challenge(generator: ChallengeGenerator, tier: int) -> ChallengeData:
+	var candidate: ChallengeData = generator.generate(tier)
+	var retries: int = 0
+	while candidate != null and _recent_prompts.has(candidate.prompt) and retries < MAX_DEDUP_RETRIES:
+		candidate = generator.generate(tier)
+		retries += 1
+	if candidate != null and not candidate.prompt.is_empty():
+		_recent_prompts.append(candidate.prompt)
+		while _recent_prompts.size() > RECENT_PROMPT_WINDOW:
+			_recent_prompts.pop_front()
+	return candidate
 
 
 func _resolve_active_challenge(selected_index: int, timed_out: bool) -> void:
