@@ -480,7 +480,11 @@ func _on_outcome_primary(mode: String) -> void:
 			_world_index = 5 # Enter World 6 (Illusion Forest) keeping earned upgrades!
 			_load_backyard_world(false)
 		else:
+			_world_index = 0
 			_start_fresh_run()
+	elif mode == "game_ending":
+		_world_index = 0
+		_start_fresh_run()
 
 
 func _on_outcome_secondary(mode: String) -> void:
@@ -488,13 +492,25 @@ func _on_outcome_secondary(mode: String) -> void:
 		_start_fresh_run()
 	elif mode == "slice_complete":
 		_sync_player_input_lock()
+	elif mode == "game_ending":
+		_open_main_menu()
 
 
 func _on_exit_portal_entered() -> void:
 	var cfg: WorldConfigData = _backyard.boss_controller.world_config if (_backyard != null and _backyard.boss_controller != null) else null
 	var cur_id: String = cfg.world_id if cfg != null else "chaotic_backyard"
 	var next_id: String = cfg.next_world_id if cfg != null else "forgotten_jungle"
-	_outcome_ui.show_slice_complete(cur_id, next_id)
+	if cur_id == "illusion_forest" or next_id == "core_complete":
+		SfxService.trigger("victory")
+		if _backyard != null and _backyard.player != null:
+			_backyard.player.play_celebrate()
+		var overall: Dictionary = metrics_recorder.get_overall_summary() if metrics_recorder != null else {}
+		overall["learning_tier"] = difficulty_service.learning_tier if difficulty_service != null else 1
+		overall["hero_level"] = upgrade_state.level if upgrade_state != null else 1
+		overall["worlds_cleared"] = 6
+		_outcome_ui.show_game_ending(overall)
+	else:
+		_outcome_ui.show_slice_complete(cur_id, next_id)
 	_sync_player_input_lock()
 
 

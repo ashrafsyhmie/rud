@@ -38,6 +38,7 @@ func _process(_delta: float) -> bool:
 	_test_kid_pov_controls_audio_and_backyard_roster()
 	_test_fyp_supervisor_demo_features()
 	_test_architecture_refactor_contracts()
+	_test_game_ending_sequence()
 
 	print("----------------------------------------")
 	print("Passed: %d | Failed: %d" % [_passed, _failed])
@@ -1013,3 +1014,64 @@ func _test_architecture_refactor_contracts() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path + ".tmp"))
+
+
+func _test_game_ending_sequence() -> void:
+	# Verify SessionMetricsRecorder overall summary + OutcomeOverlay 3-page Grand Finale sequence
+	var rec: SessionMetricsRecorder = SessionMetricsRecorder.new()
+	var r1: ChallengeResult = ChallengeResult.new()
+	r1.skill = "arithmetic"
+	r1.correct = true
+	r1.elapsed_ms = 3200
+	var r2: ChallengeResult = ChallengeResult.new()
+	r2.skill = "visual_diff"
+	r2.correct = true
+	r2.elapsed_ms = 4100
+	var r3: ChallengeResult = ChallengeResult.new()
+	r3.skill = "visual_diff"
+	r3.correct = false
+	r3.elapsed_ms = 5000
+	rec.record(r1)
+	rec.record(r2)
+	rec.record(r3)
+	var summary: Dictionary = rec.get_overall_summary()
+	summary["learning_tier"] = 3
+	summary["hero_level"] = 5
+	summary["worlds_cleared"] = 6
+	var summary_ok: bool = (
+		int(summary["total_attempts"]) == 3
+		and int(summary["total_correct"]) == 2
+		and int(summary["accuracy_pct"]) == 67
+		and int(summary["skills_practiced"]) == 2
+	)
+	_assert(summary_ok, "Ending-1: SessionMetricsRecorder.get_overall_summary aggregates multi-skill accuracy cleanly")
+
+	var overlay: OutcomeOverlay = OutcomeOverlay.new()
+	root.add_child(overlay)
+	overlay.show_game_ending(summary)
+	var p0_ok: bool = (
+		overlay.visible
+		and overlay.get_ending_page_count() == 3
+		and overlay.get_ending_page_index() == 0
+		and overlay._title_label.text.contains("Core of Wisdom")
+	)
+	var adv1: bool = overlay.advance_ending_page()
+	var p1_ok: bool = (
+		adv1
+		and overlay.get_ending_page_index() == 1
+		and overlay._body_label.text.contains("67%")
+		and overlay._body_label.text.contains("Lv.5")
+	)
+	var adv2: bool = overlay.advance_ending_page()
+	var p2_ok: bool = (
+		adv2
+		and overlay.get_ending_page_index() == 2
+		and overlay._primary_btn.text == "Play New Adventure"
+		and overlay._secondary_btn.text == "Main Menu"
+	)
+	var adv3: bool = overlay.advance_ending_page()
+	_assert(
+		p0_ok and p1_ok and p2_ok and not adv3,
+		"Ending-2: Grand Finale OutcomeOverlay steps cleanly through Core restoration, Hero stats, and Epilogue"
+	)
+	overlay.queue_free()

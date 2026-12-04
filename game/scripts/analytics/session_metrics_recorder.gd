@@ -66,6 +66,31 @@ func get_skill_summary(skill_key: String) -> Dictionary:
 	}
 
 
+func get_overall_summary() -> Dictionary:
+	var total_attempts: int = 0
+	var total_correct: int = 0
+	var total_hints: int = 0
+	var skills_practiced: int = 0
+	for k: Variant in skills.keys():
+		var b: Dictionary = skills[k] as Dictionary
+		var a: int = maxi(0, int(b.get("attempts", 0)))
+		var c: int = maxi(0, int(b.get("correct", 0)))
+		var h: int = maxi(0, int(b.get("hints_used", 0)))
+		total_attempts += a
+		total_correct += c
+		total_hints += h
+		if a > 0:
+			skills_practiced += 1
+	var acc_pct: int = int(round(100.0 * float(total_correct) / float(total_attempts))) if total_attempts > 0 else 100
+	return {
+		"total_attempts": total_attempts,
+		"total_correct": total_correct,
+		"accuracy_pct": acc_pct,
+		"total_hints": total_hints,
+		"skills_practiced": skills_practiced,
+	}
+
+
 func export_anonymous_csv(
 	profile_id: String,
 	learning_tier: int,

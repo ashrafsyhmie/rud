@@ -16,6 +16,8 @@ var _body_label: Label
 var _primary_btn: Button
 var _secondary_btn: Button
 var _mode: String = ""
+var _ending_pages: Array[Dictionary] = []
+var _ending_page_index: int = 0
 
 
 func _ready() -> void:
@@ -96,6 +98,99 @@ func show_slice_complete(completed_world_id: String = "chaotic_backyard", next_w
 	_primary_btn.grab_focus()
 
 
+func show_game_ending(summary: Dictionary = {}) -> void:
+	_mode = "game_ending"
+	visible = true
+	var total_correct: int = int(summary.get("total_correct", 0))
+	var total_attempts: int = int(summary.get("total_attempts", 0))
+	var acc_pct: int = int(summary.get("accuracy_pct", 100))
+	var learning_tier: int = clampi(int(summary.get("learning_tier", 1)), 1, 4)
+	var hero_level: int = maxi(1, int(summary.get("hero_level", 1)))
+	var worlds_cleared: int = clampi(int(summary.get("worlds_cleared", 6)), 1, 6)
+
+	_ending_pages = [
+		{
+			"ribbon": "Grand Finale (1/3)",
+			"icon": "icon_gem.svg",
+			"title": "The Core of Wisdom Is Restored!",
+			"body": (
+				"With The Copycat defeated, all six Core of Wisdom fragments swirl together "
+				+ "in a dazzling golden flash!\n"
+				+ "Across the Backyard, Jungle, Temple, Lab, Frozen Kingdom, and Illusion Forest, "
+				+ "every goofy monster turns back into a peaceful friend."
+			),
+			"primary": "Next Page",
+			"secondary": "Skip to Epilogue",
+		},
+		{
+			"ribbon": "Hero Journey (2/3)",
+			"icon": "icon_star.svg",
+			"title": "RUD's Wisdom Report",
+			"body": (
+				"Curiosity, patience, and brainpower saved the day!\n"
+				+ "Worlds Cleared: %d / 6   •   Hero Level: Lv.%d\n" % [worlds_cleared, hero_level]
+				+ "Challenges Solved: %d / %d (%d%% Mastery)   •   Learning Tier: %d" % [
+					total_correct,
+					total_attempts,
+					acc_pct,
+					learning_tier,
+				]
+			),
+			"primary": "Read Epilogue",
+			"secondary": "Previous Page",
+		},
+		{
+			"ribbon": "Epilogue (3/3)",
+			"icon": "icon_leaf.svg",
+			"title": "Back Home... For Now!",
+			"body": (
+				"Back at his cozy treehouse, RUD finally sits down for a peaceful afternoon — "
+				+ "until a brand-new mysterious glowing object pops up behind the garden fence!\n"
+				+ "Thank you for playing RUD: The Knowledge Adventure!"
+			),
+			"primary": "Play New Adventure",
+			"secondary": "Main Menu",
+		},
+	]
+	_ending_page_index = 0
+	_render_ending_page()
+
+
+func get_ending_page_index() -> int:
+	return _ending_page_index
+
+
+func get_ending_page_count() -> int:
+	return _ending_pages.size()
+
+
+func advance_ending_page() -> bool:
+	if _mode != "game_ending" or _ending_pages.is_empty():
+		return false
+	if _ending_page_index + 1 < _ending_pages.size():
+		_ending_page_index += 1
+		_render_ending_page()
+		return true
+	return false
+
+
+func _render_ending_page() -> void:
+	if _ending_pages.is_empty():
+		return
+	var page: Dictionary = _ending_pages[_ending_page_index]
+	var icon_name: String = str(page.get("icon", "icon_star.svg"))
+	_ribbon_label.text = str(page.get("ribbon", "Grand Finale"))
+	if _ribbon_icon != null:
+		_ribbon_icon.texture = UiThemeHelper.load_icon(icon_name)
+	_badge_icon.texture = UiThemeHelper.load_icon(icon_name)
+	_title_label.text = str(page.get("title", "The End"))
+	_body_label.text = str(page.get("body", ""))
+	_primary_btn.text = str(page.get("primary", "Continue"))
+	_secondary_btn.text = str(page.get("secondary", "Main Menu"))
+	_secondary_btn.visible = true
+	_primary_btn.grab_focus()
+
+
 func hide_overlay() -> void:
 	visible = false
 
@@ -162,6 +257,8 @@ func _build_overlay() -> void:
 	_primary_btn.custom_minimum_size = Vector2(248.0, 50.0)
 	UiThemeHelper.style_button(_primary_btn, UiThemeHelper.COL_GOLD, UiThemeHelper.COL_INK, "icon_play.svg")
 	_primary_btn.pressed.connect(func() -> void:
+		if _mode == "game_ending" and advance_ending_page():
+			return
 		visible = false
 		primary_pressed.emit(_mode)
 	)
@@ -171,6 +268,13 @@ func _build_overlay() -> void:
 	_secondary_btn.custom_minimum_size = Vector2(168.0, 50.0)
 	UiThemeHelper.style_button(_secondary_btn, UiThemeHelper.COL_CREAM, UiThemeHelper.COL_WOOD, "icon_back.svg")
 	_secondary_btn.pressed.connect(func() -> void:
+		if _mode == "game_ending" and _ending_page_index < _ending_pages.size() - 1:
+			if _ending_page_index == 0:
+				_ending_page_index = _ending_pages.size() - 1
+			else:
+				_ending_page_index = maxi(0, _ending_page_index - 1)
+			_render_ending_page()
+			return
 		visible = false
 		secondary_pressed.emit(_mode)
 	)
