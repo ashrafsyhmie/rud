@@ -1,0 +1,18 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/worlds/mad_laboratory_slice.gd" id="1_lab_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_rud_classic.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/toxic_slime.tscn" id="3_slime_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/experiment_bot.tscn" id="4_bot_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/professor_goo_arena.tscn" id="5_boss_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/walking_flask.tscn" id="6_flask_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mutant_bubble.tscn" id="7_bubble_scene"]
+
+[node name="MadLaboratorySlice" type="Node3D"]
+script = ExtResource("1_lab_script")
+player_scene = ExtResource("2_player_scene")
+carrot_scene = ExtResource("3_slime_scene")
+avocado_scene = ExtResource("4_bot_scene")
+boss_arena_scene = ExtResource("5_boss_scene")
+flask_scene = ExtResource("6_flask_scene")
+bubble_scene = ExtResource("7_bubble_scene")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_encounter_controller.gd" id="1_boss_script"]
+[ext_resource type="Resource" path="res://resources/worlds/lost_temple.tres" id="2_world_cfg"]
+
+[node name="RiddleMasterArena" type="Node3D"]
+script = ExtResource("1_boss_script")
+world_config = ExtResource("2_world_cfg")

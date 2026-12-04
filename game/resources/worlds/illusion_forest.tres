@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldConfigData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/world_config_data.gd" id="1_world"]
+
+[resource]
+script = ExtResource("1_world")
+world_id = "illusion_forest"
+display_name = "Illusion Forest"
+guardian_name = "The Copycat"
+challenge_skill = "visual_diff"
+next_world_id = "core_complete"
+boss_max_hp = 240
+base_time_limit_sec = 25.0

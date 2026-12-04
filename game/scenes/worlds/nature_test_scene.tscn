@@ -1,0 +1,16 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/worlds/nature_test_scene.gd" id="1_nature_script"]
+[ext_resource type="PackedScene" path="res://assets/models/nature_by_3donimus.glb" id="2_nature_glb"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_rud_classic.tscn" id="3_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/angry_carrot.tscn" id="4_carrot_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/avocado_bruiser.tscn" id="5_avocado_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/pumpkin_king_arena.tscn" id="6_boss_scene"]
+
+[node name="NatureTestScene" type="Node3D"]
+script = ExtResource("1_nature_script")
+nature_glb_scene = ExtResource("2_nature_glb")
+player_scene = ExtResource("3_player_scene")
+carrot_scene = ExtResource("4_carrot_scene")
+avocado_scene = ExtResource("5_avocado_scene")
+boss_arena_scene = ExtResource("6_boss_scene")

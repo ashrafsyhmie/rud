@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/upgrade_card_data.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_id = "safety_shield"
+title = "Safety Shield"
+description = "Block damage from your next mistake or timeout."
+effect_type = 5
+value = 1.0
+requires_timed_mode = false
+max_stacks = 3

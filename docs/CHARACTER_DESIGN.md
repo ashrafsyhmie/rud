@@ -1,0 +1,7 @@
+# RUD
+Goofy, curious, clumsy, accidentally brave; not naturally brilliant but willing to learn. Potato-shaped tan body, asymmetrical googly eyes, protruding tooth, freckles, stubby arms, brown feet and two green leaves. Use `references/characters/RUD-turnaround-v1.png` and `references/characters/Rud_ Small Brain, Big Adventure-1.png` as modeling references. Preserve silhouette across costumes and games. Bouncy idle, run, attack, hit, victory and fall animations; expressive gibberish. Asset target 2–5k triangles, matte materials; separate eyes/pupils/leaves for animation.
+
+## Editable Blender 5.3 Sources & Godot `.glb` Pipeline
+Two playable Blender 5.3 versions are maintained (switchable live via **Options → Swap RUD**):
+1. **Classic Mascot RUD (Active Default):** `art/blender/rud_classic.blend` → `game/assets/models/rud_classic.glb` → `game/scenes/player/rud_classic_model.tscn` & `player_rud_classic.tscn`, modeled from `references/characters/Rud_ Small Brain, Big Adventure.png` (clean golden low-poly potato, close-set eyes with catchlights, open D-mouth with `#D66853` coral tongue & single beveled buck tooth, dynamic `BrowR`/`BrowL` expression brows, outward mitten arms, paddle sprout leaves, and beveled boots).
+2. **Adventurer Outfit RUD:** `art/blender/rud_character.blend` → `game/assets/models/rud_character.glb` → `game/scenes/player/rud_model.tscn` & `player_rud.tscn`, modeled from `references/characters/Rud_ Small Brain, Big Adventure-1.png` (adds red scarf/cape and belt with gold buckle).

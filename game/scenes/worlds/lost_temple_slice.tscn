@@ -1,0 +1,18 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/worlds/lost_temple_slice.gd" id="1_temple_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_rud_classic.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sand_crawler.tscn" id="3_sand_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/temple_sentinel.tscn" id="4_sentinel_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/riddle_master_arena.tscn" id="5_boss_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/puzzle_mimic.tscn" id="6_mimic_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/floating_eye.tscn" id="7_eye_scene"]
+
+[node name="LostTempleSlice" type="Node3D"]
+script = ExtResource("1_temple_script")
+player_scene = ExtResource("2_player_scene")
+carrot_scene = ExtResource("3_sand_scene")
+avocado_scene = ExtResource("4_sentinel_scene")
+boss_arena_scene = ExtResource("5_boss_scene")
+mimic_scene = ExtResource("6_mimic_scene")
+eye_scene = ExtResource("7_eye_scene")

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/angry_snowman.gd" id="1_snowman"]
+
+[node name="AngrySnowman" type="CharacterBody3D"]
+script = ExtResource("1_snowman")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldConfigData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/world_config_data.gd" id="1_world"]
+
+[resource]
+script = ExtResource("1_world")
+world_id = "frozen_kingdom"
+display_name = "Frozen Kingdom"
+guardian_name = "Frost King"
+challenge_skill = "sudoku"
+next_world_id = "illusion_forest"
+boss_max_hp = 220
+base_time_limit_sec = 25.0

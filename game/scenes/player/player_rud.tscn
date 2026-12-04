@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_rud.gd" id="1_player_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/rud_model.tscn" id="2_rud_model"]
+[ext_resource type="PackedScene" path="res://scenes/player/weapons/sword_weapon.tscn" id="3_sword_scene"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox_3d.gd" id="4_hurtbox_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rud"]
+radius = 0.42
+height = 1.15
+
+[node name="PlayerRud" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player_script")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("CapsuleShape3D_rud")
+
+[node name="ModelPivot" type="Node3D" parent="."]
+
+[node name="RudModel" parent="ModelPivot" instance=ExtResource("2_rud_model")]
+
+[node name="SwordWeapon" parent="ModelPivot" instance=ExtResource("3_sword_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.45, -0.22)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+
+[node name="SpringArm" type="SpringArm3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 0, 0)
+collision_mask = 1
+spring_length = 5.2
+
+[node name="Camera" type="Camera3D" parent="CameraPivot/SpringArm"]
+current = true
+fov = 65.0
+
+[node name="PlayerHurtbox" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_hurtbox_script")
+
+[node name="HurtShape" type="CollisionShape3D" parent="PlayerHurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("CapsuleShape3D_rud")

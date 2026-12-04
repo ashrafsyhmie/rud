@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldConfigData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/world_config_data.gd" id="1_world"]
+
+[resource]
+script = ExtResource("1_world")
+world_id = "forgotten_jungle"
+display_name = "Forgotten Jungle"
+guardian_name = "Forgotten Guardian"
+challenge_skill = "patterns"
+next_world_id = "lost_temple"
+boss_max_hp = 150
+base_time_limit_sec = 18.0

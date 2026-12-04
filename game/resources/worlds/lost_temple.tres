@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldConfigData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/world_config_data.gd" id="1_world"]
+
+[resource]
+script = ExtResource("1_world")
+world_id = "lost_temple"
+display_name = "Lost Temple"
+guardian_name = "Riddle Master"
+challenge_skill = "logic"
+next_world_id = "mad_laboratory"
+boss_max_hp = 180
+base_time_limit_sec = 20.0

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/rud_model.gd" id="1_rud_script"]
+[ext_resource type="PackedScene" path="res://assets/models/rud_character.glb" id="2_rud_glb"]
+
+[node name="RudModel" type="Node3D"]
+script = ExtResource("1_rud_script")
+
+[node name="RudGlb" parent="." instance=ExtResource("2_rud_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

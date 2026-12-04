@@ -1,0 +1,1 @@
+Read AGENTS.md, docs/DECISIONS.md, all docs and references. Do not implement yet. Summarize the project, identify contradictions and missing requirements, assess architecture and risks, propose Godot scene structure and a task-by-task Backyard vertical slice with acceptance criteria. Identify available tools and tests. Wait for approval before editing code.

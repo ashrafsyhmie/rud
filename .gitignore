@@ -1,0 +1,9 @@
+.godot/
+.env
+.env.*
+node_modules/
+vendor/
+*.tmp
+*.bak
+*.blend1
+builds/

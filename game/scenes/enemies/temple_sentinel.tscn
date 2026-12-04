@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/temple_sentinel.gd" id="1_sent"]
+
+[node name="TempleSentinel" type="CharacterBody3D"]
+script = ExtResource("1_sent")

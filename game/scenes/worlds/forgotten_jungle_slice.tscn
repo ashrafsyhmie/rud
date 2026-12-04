@@ -1,0 +1,18 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/worlds/forgotten_jungle_slice.gd" id="1_jungle_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_rud_classic.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/vine_crawler.tscn" id="3_vine_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/stone_minion.tscn" id="4_stone_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/forgotten_guardian_arena.tscn" id="5_boss_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wild_mushroom.tscn" id="6_mush_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/coconut_goblin.tscn" id="7_goblin_scene"]
+
+[node name="ForgottenJungleSlice" type="Node3D"]
+script = ExtResource("1_jungle_script")
+player_scene = ExtResource("2_player_scene")
+carrot_scene = ExtResource("3_vine_scene")
+avocado_scene = ExtResource("4_stone_scene")
+boss_arena_scene = ExtResource("5_boss_scene")
+mushroom_scene = ExtResource("6_mush_scene")
+goblin_scene = ExtResource("7_goblin_scene")

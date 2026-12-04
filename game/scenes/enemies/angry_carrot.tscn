@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/angry_carrot.gd" id="1_carrot_script"]
+
+[node name="AngryCarrot" type="CharacterBody3D"]
+script = ExtResource("1_carrot_script")

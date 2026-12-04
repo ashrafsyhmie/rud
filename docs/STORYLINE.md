@@ -1,0 +1,2 @@
+# Storyline (proposed)
+RUD wants a peaceful day. He accidentally touches the Core of Wisdom in his backyard, shattering it and scattering fragments across six worlds. Its energy transforms ordinary objects and creatures into ridiculous monsters. Each guardian protects a fragment and can only be overcome by knowledge. RUD learns curiosity, patience and persistence matter more than brute strength. Restoring the Core returns the worlds to normal; back home he discovers another mysterious object, setting up future adventures. Keep dialogue short, funny and accessible.

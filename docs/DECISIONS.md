@@ -1,0 +1,12 @@
+# Decision register
+User-directed: reusable goofy RUD protagonist; map-specific enemies (vegetables in backyard, more dangerous jungle creatures); weapons such as sword, axe and bow; correct answers damage bosses; arithmetic with three options; number patterns; two-card choice including damage or answering time; science experiments, brain puzzles, Sudoku and find-the-difference as desired challenge types.
+
+Approved clarifications:
+- Target maths range: ages 5–12.
+- Target hardware class: lightweight 3D game on a laptop with 16 GB RAM and integrated graphics (verified local development/test machine: AMD Ryzen 5 5500U with Radeon Graphics, 6C/12T, 15.34 GB usable RAM).
+- Storyline & title canon: keep the FYP baseline (*"RUD: The Knowledge Adventure"* / *Core of Wisdom* fragments); treat alternate plot/world labels on reference concept boards (*Missing Sandwich*, *Lord Rot*, *Treehouse crafting/cooking*) as visual style inspiration only unless later approved.
+- HUD & boss combat presentation: display player health using a 5-heart HUD widget backed by numeric HP (`100` base player HP, `120` base Pumpkin King HP), with numeric HP text shown alongside hearts for accessibility. Pumpkin King's physical attack animations (*Ground Slam* / *Roll*) are strictly visual retaliations triggered on wrong answers or timeouts; ordinary weapon attacks cannot damage bosses.
+- Upgrade pool & caps: offer two distinct eligible choices from a larger ability pool; exclude time upgrades when timers are off (`untimed_mode`). Cap percentage-based upgrades (damage, streak bonus, healing) at `+150%` above base (`250%` total; base `10` caps at `25`). Healing cannot raise HP above maximum HP.
+- Upgrade trigger, victory priority & reset behavior: XP thresholds earned from defeating ordinary enemies and answering boss challenges trigger the 2-card level-up choice. Victory takes priority when a boss dies; if that final answer also levels up RUD, present Victory before offering the earned upgrade. Retain combat upgrades on Retry; reset combat upgrades when starting a fresh run while preserving unlocked worlds, settings and aggregate learning metrics.
+
+Proposed baseline (pending supervisor/academic sign-off): three-world FYP scope (Backyard vertical slice implemented first; Forgotten Jungle and Lost Temple next), adaptive difficulty window tuning, curriculum review and university ethics approval before child evaluation.

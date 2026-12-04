@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/progression/upgrade_card_data.gd" id="1_card"]
+
+[resource]
+script = ExtResource("1_card")
+card_id = "time_wizard"
+title = "Time Wizard"
+description = "+5 seconds on challenge timers."
+effect_type = 1
+value = 5.0
+requires_timed_mode = true
+max_stacks = 3

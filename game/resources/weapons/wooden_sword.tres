@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+weapon_id = "wooden_sword"
+display_name = "Wooden Sword"
+base_damage = 15
+cooldown_sec = 0.45
+range_meters = 1.8
+knockback_strength = 5.5

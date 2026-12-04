@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorldConfigData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/world_config_data.gd" id="1_world"]
+
+[resource]
+script = ExtResource("1_world")
+world_id = "chaotic_backyard"
+display_name = "Chaotic Backyard"
+guardian_name = "Pumpkin King"
+challenge_skill = "arithmetic"
+next_world_id = "forgotten_jungle"
+boss_max_hp = 120
+base_time_limit_sec = 15.0

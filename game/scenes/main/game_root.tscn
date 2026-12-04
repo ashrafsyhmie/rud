@@ -1,0 +1,32 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/game_root.gd" id="1_root"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/backyard_slice.tscn" id="2_backyard_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/forgotten_jungle_slice.tscn" id="3_jungle_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/lost_temple_slice.tscn" id="4_temple_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/mad_laboratory_slice.tscn" id="5_lab_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/frozen_kingdom_slice.tscn" id="6_frozen_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/illusion_forest_slice.tscn" id="7_illusion_world"]
+[ext_resource type="PackedScene" path="res://scenes/worlds/nature_test_scene.tscn" id="8_nature_world"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/challenge_panel.tscn" id="10_chal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_draft_panel.tscn" id="11_upg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/outcome_overlay.tscn" id="12_out"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_settings_menu.tscn" id="13_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu_overlay.tscn" id="14_main_menu"]
+
+[node name="GameRoot" type="Node"]
+script = ExtResource("1_root")
+world_scene = ExtResource("2_backyard_world")
+alternate_world_scene = ExtResource("3_jungle_world")
+jungle_world_scene = ExtResource("4_temple_world")
+lab_world_scene = ExtResource("5_lab_world")
+frozen_world_scene = ExtResource("6_frozen_world")
+illusion_world_scene = ExtResource("7_illusion_world")
+sandbox_world_scene = ExtResource("8_nature_world")
+hud_scene = ExtResource("9_hud")
+challenge_panel_scene = ExtResource("10_chal")
+upgrade_panel_scene = ExtResource("11_upg")
+outcome_overlay_scene = ExtResource("12_out")
+pause_menu_scene = ExtResource("13_pause")
+main_menu_scene = ExtResource("14_main_menu")

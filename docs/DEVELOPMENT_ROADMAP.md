@@ -1,0 +1,2 @@
+# Roadmap
+M0 approve scope, install Godot/Blender, create repository and test harness. M1 graybox Backyard, player/camera, sword, one carrot enemy. M2 Pumpkin King arithmetic, feedback, two cards, win/retry. M3 save/reload, accessibility, polish and tests; vertical slice gate. M4 patterns Jungle and logic Temple, reuse challenge interface. M5 adaptive difficulty, local analytics, evaluation and documentation. M6 optional science, Sudoku, visual differences and dashboard. Estimate after M1; no fixed dates assumed. Prioritize playable slice over asset volume.

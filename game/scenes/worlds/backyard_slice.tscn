@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b7rwevjeex31m"]
+
+[ext_resource type="Script" uid="uid://dnafywos8psfa" path="res://scripts/worlds/backyard_slice.gd" id="1_world_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_rud_classic.tscn" id="2_player_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/angry_carrot.tscn" id="3_carrot_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/avocado_bruiser.tscn" id="4_avocado_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/pumpkin_king_arena.tscn" id="5_boss_scene"]
+
+[node name="BackyardSlice" type="Node3D" unique_id=1352463412]
+script = ExtResource("1_world_script")
+player_scene = ExtResource("2_player_scene")
+carrot_scene = ExtResource("3_carrot_scene")
+avocado_scene = ExtResource("4_avocado_scene")
+boss_arena_scene = ExtResource("5_boss_scene")
