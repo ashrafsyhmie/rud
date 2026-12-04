@@ -42,6 +42,8 @@ var _boss_hp_label: Label
 
 var _telemetry_pill: PanelContainer
 var _telemetry_label: Label
+var _telemetry_base_text: String = ""
+var _fps_refresh_accum: float = 0.0
 
 
 func _ready() -> void:
@@ -137,12 +139,30 @@ func update_supervisor_telemetry(
 	if not show_badge:
 		return
 	var acc_txt: String = ("%d%% (%d/4)" % [rolling_acc, window_count]) if rolling_acc >= 0 else ("0/4 window")
-	_telemetry_label.text = "[FYP Demo] %s  •  Learn Tier: %d/4  •  Combat Tier: %d/3  •  Acc: %s" % [
+	_telemetry_base_text = "[FYP Demo] %s  •  Learn Tier: %d/4  •  Combat Tier: %d/3  •  Acc: %s" % [
 		age_label,
 		learn_tier,
 		comb_tier,
 		acc_txt,
 	]
+	_refresh_telemetry_label_with_fps()
+
+
+func _process(delta: float) -> void:
+	if _telemetry_pill == null or not _telemetry_pill.visible or _telemetry_base_text.is_empty():
+		return
+	_fps_refresh_accum += delta
+	if _fps_refresh_accum >= 0.25:
+		_fps_refresh_accum = 0.0
+		_refresh_telemetry_label_with_fps()
+
+
+func _refresh_telemetry_label_with_fps() -> void:
+	if _telemetry_label == null:
+		return
+	var fps: int = maxi(0, int(round(Engine.get_frames_per_second())))
+	var frame_ms: float = (1000.0 / float(fps)) if fps > 0 else 0.0
+	_telemetry_label.text = "%s  •  %d FPS (%.1f ms)" % [_telemetry_base_text, fps, frame_ms]
 
 
 func _build_hud() -> void:

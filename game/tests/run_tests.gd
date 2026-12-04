@@ -40,6 +40,7 @@ func _process(_delta: float) -> bool:
 	_test_architecture_refactor_contracts()
 	_test_game_ending_sequence()
 	_test_boss_no_repeat_prompt_window()
+	_test_debug_hud_fps_telemetry()
 
 	print("----------------------------------------")
 	print("Passed: %d | Failed: %d" % [_passed, _failed])
@@ -1093,3 +1094,22 @@ func _test_boss_no_repeat_prompt_window() -> void:
 		"NoRepeat-1: BossEncounterController avoids back-to-back duplicate prompts and bounds recent history window"
 	)
 	bc.free()
+
+
+func _test_debug_hud_fps_telemetry() -> void:
+	var hud: HudPanel = HudPanel.new()
+	root.add_child(hud)
+	hud.update_supervisor_telemetry(true, "Ages 8-9", 2, 1, 75, 4)
+	var has_fps: bool = (
+		hud._telemetry_pill.visible
+		and hud._telemetry_label.text.contains("FPS")
+		and hud._telemetry_label.text.contains("ms)")
+		and hud._telemetry_label.text.contains("Learn Tier: 2/4")
+	)
+	hud.update_supervisor_telemetry(false, "Ages 8-9", 2, 1, 75, 4)
+	var hides_cleanly: bool = not hud._telemetry_pill.visible
+	_assert(
+		has_fps and hides_cleanly,
+		"NFR01-FPS: Supervisor Debug HUD displays live FPS and frame-time telemetry and hides when disabled"
+	)
+	hud.queue_free()
